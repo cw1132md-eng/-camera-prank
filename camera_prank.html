@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📸 الكاميرا</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#fff;font-family:system-ui;text-align:center}
+  main{width:min(92vw,520px)}
+  video{width:100%;border-radius:22px;background:#000;display:none}
+  button{border:0;border-radius:999px;padding:16px 28px;font-size:18px;font-weight:700;cursor:pointer;margin:8px}
+  #start{background:#fff;color:#111}
+  #snap{display:none;background:#ffcc00;color:#111}
+  #msg{display:none;font-size:42px;font-weight:900;animation:pop .45s ease}
+  small{display:block;opacity:.65;margin-top:12px}
+  @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<main>
+  <h1>📸 تجربة الكاميرا</h1>
+  <p id="hint">اضغط لفتح الكاميرا</p>
+  <video id="video" autoplay playsinline></video>
+  <button id="start">فتح الكاميرا</button>
+  <button id="snap">التقاط 😎</button>
+  <div id="msg">انقفطتتت 😂💀</div>
+  <small>لا يتم حفظ الصورة أو إرسالها لأي مكان.</small>
+</main>
+
+<script>
+const video=document.getElementById('video');
+const start=document.getElementById('start');
+const snap=document.getElementById('snap');
+const msg=document.getElementById('msg');
+const hint=document.getElementById('hint');
+let stream;
+
+start.onclick=async()=>{
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});
+    video.srcObject=stream;
+    video.style.display='block';
+    start.style.display='none';
+    snap.style.display='inline-block';
+    hint.textContent='جاهز؟ 😈';
+  }catch(e){
+    hint.textContent='لازم تسمح للصفحة باستخدام الكاميرا 😅';
+  }
+};
+
+snap.onclick=()=>{
+  snap.style.display='none';
+  video.style.display='none';
+  hint.style.display='none';
+  msg.style.display='block';
+  if(stream) stream.getTracks().forEach(t=>t.stop());
+};
+</script>
+</body>
+</html>
